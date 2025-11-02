@@ -1,9 +1,9 @@
 # zkWallet — Privacy-Preserving Account-Abstracted Wallet on Arbitrum Stylus
 
 ## Team
-- **Team / Individual Name:** Jonatan Chaverri, Shramee Srivastav
-- **GitHub Handle:** [@jonatan-chaverri](https://github.com/jonatan-chaverri), [@Shramme](https://github.com/shramee) 
-- **Devfolio Handle:** @jonatanchaverri
+- **Team / Individual Name:** Jonatan Chaverri, Shramee Srivastav, Gerson Loaiza
+- **GitHub Handle:** [@jonatan-chaverri](https://github.com/jonatan-chaverri), [@Shramme](https://github.com/shramee) [@Gerson](https://github.com/Gerson2102)
+- **Devfolio Handle:** @jonatanchaverri @0xGerson
 
 ---
 
