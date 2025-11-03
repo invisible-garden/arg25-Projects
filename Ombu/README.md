@@ -35,7 +35,7 @@ _Being able to speak anonymously about teachers and courses without fear of reta
 **Goals:**
 - [x] Clone original repo
 - [x] Submit idea to IG repo
-- [ ] Define detailed app requirements
+- [X] Define detailed app requirements
 
 **Progress Summary:**  
 This week we assembled the team and started to define the core requirements for the project. We forked and old hackathon project and deep dive into privacy tech like Semaphore and zkEmail.
@@ -43,8 +43,9 @@ This week we assembled the team and started to define the core requirements for 
 
 ### Week 2 (ends Nov 7)
 **Goals:**  
-- [ ] Integrate Privy authentication
-- [ ] Read Semaphore docs and plan zero-knowledge architecture
+- [X] Integrate Privy authentication
+- [X] Read Semaphore docs and plan zero-knowledge architecture
+- [X] Basic Semaphore integration
 - [ ] Design smart contracts for anonymous voting system
 - [ ] Create frontend mockups and design system
  
