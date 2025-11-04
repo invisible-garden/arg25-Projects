@@ -1,0 +1,31 @@
+{
+  "name": "wallet-factory",
+  "version": "1.0.0",
+  "description": "Hardhat project for deploying WalletFactory contract",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy_wallet_factory.js",
+    "deploy:arbitrum": "hardhat run scripts/deploy_wallet_factory.js --network arbitrum"
+  },
+  "keywords": [
+    "hardhat",
+    "ethereum",
+    "solidity",
+    "wallet",
+    "factory",
+    "create2"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0",
+    "dotenv": "^16.3.1"
+  },
+  "dependencies": {
+    "ethers": "^6.9.0"
+  }
+}
+
