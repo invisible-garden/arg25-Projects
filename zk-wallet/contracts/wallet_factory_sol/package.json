@@ -6,7 +6,8 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "deploy": "hardhat run scripts/deploy_wallet_factory.js",
+    "decode-reverted": "node scripts/decode-reverted.js --network nitroLocalDevNode",
+    "deploy": "hardhat run scripts/deploy_wallet_factory.js --network nitroLocalDevNode",
     "deploy:arbitrum": "hardhat run scripts/deploy_wallet_factory.js --network arbitrum"
   },
   "keywords": [

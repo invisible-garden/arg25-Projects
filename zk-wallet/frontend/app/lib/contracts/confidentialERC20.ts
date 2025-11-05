@@ -21,33 +21,32 @@ export const confidentialERC20Abi = parseAbi([
 
 const chain = arbitrumSepolia;
 
+/**
+ * @deprecated Use apiClient.getEncryptedBalance() instead
+ * This function is kept for backward compatibility but should not be used
+ */
 export function createConfidentialERC20Client() {
-  const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL || 'https://stylus-testnet.arbitrum.io/rpc';
+  console.warn('createConfidentialERC20Client() is deprecated. Use apiClient for backend interactions.');
   
   return createPublicClient({
     chain,
-    transport: http(rpcUrl),
+    transport: http('https://sepolia-rollup.arbitrum.io/rpc'), // Default fallback
   });
 }
 
+/**
+ * @deprecated Use apiClient.getEncryptedBalance() instead
+ * This function is kept for backward compatibility but should not be used
+ */
 export async function getEncryptedBalance(
   contractAddress: Address,
   token: Address,
   user: Address
 ): Promise<Ciphertext> {
-  const client = createConfidentialERC20Client();
+  console.warn('getEncryptedBalance() is deprecated. Use apiClient.getEncryptedBalance() instead.');
   
-  const result = await client.readContract({
-    address: contractAddress,
-    abi: confidentialERC20Abi,
-    functionName: 'balance_of_enc',
-    args: [token, user],
-  });
-
-  return {
-    x1: `0x${result[0].replace('0x', '').padStart(64, '0')}`,
-    x2: `0x${result[1].replace('0x', '').padStart(64, '0')}`,
-  };
+  // This should not be used - use apiClient.getEncryptedBalance() instead
+  throw new Error('getEncryptedBalance() is deprecated. Use apiClient.getEncryptedBalance() instead.');
 }
 
 export function encodeRegisterUserPk(pk: string) {

@@ -21,12 +21,17 @@ export const userWalletAbi = parseAbi([
 
 const chain = arbitrumSepolia;
 
+/**
+ * @deprecated Use apiClient.getConfig() and createPublicClient directly if needed
+ * This function is kept for backward compatibility but should not be used
+ */
 export function createClient() {
-  const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL || 'https://stylus-testnet.arbitrum.io/rpc';
+  // This should not be used - RPC URL should come from backend config
+  console.warn('createClient() is deprecated. Use apiClient for backend interactions.');
   
   return createPublicClient({
     chain,
-    transport: http(rpcUrl),
+    transport: http('https://sepolia-rollup.arbitrum.io/rpc'), // Default fallback
   });
 }
 

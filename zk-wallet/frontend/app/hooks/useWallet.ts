@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useWalletStore } from '../lib/store/walletStore';
 import { generateBabyJubKeyPair } from '../lib/utils/crypto';
 import { deployUserWallet, registerUserPublicKey } from '../lib/utils/walletDeployment';
-import { getDeploymentWalletAddress } from '../lib/utils/deploymentWallet';
+import { apiClient } from '../lib/utils/api';
 import type { Address } from 'viem';
 
 export function useWallet() {
@@ -33,22 +33,24 @@ export function useWallet() {
       const keyPair = await generateBabyJubKeyPair();
       setKeyPair(keyPair);
 
-      // Get contract addresses from env
-      const entryPoint = process.env.NEXT_PUBLIC_ENTRY_POINT as Address | undefined;
-      const confidentialERC20 = process.env.NEXT_PUBLIC_CONFIDENTIAL_ERC20 as Address | undefined;
+      // Get contract addresses from backend API
+      const config = await apiClient.getConfig();
+      const confidentialERC20 = config.confidentialERC20 as Address | undefined;
 
-      if (!entryPoint || !confidentialERC20) {
-        throw new Error('Contract addresses not configured');
+      if (!confidentialERC20) {
+        throw new Error('Contract addresses not configured in backend');
       }
 
       // Use the deployment wallet as the owner
-      // In production, you might want to derive a unique owner from the user's key pair
-      const ownerAddress = getDeploymentWalletAddress();
+      const ownerAddress = config.defaultWalletAddress as Address;
+
+      if (!ownerAddress) {
+        throw new Error('Default wallet address not configured in backend');
+      }
 
       // Deploy UserWallet contract
       const walletAddress = await deployUserWallet({
         owner: ownerAddress,
-        entryPoint,
         confidentialERC20,
       });
 

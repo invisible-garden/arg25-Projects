@@ -73,24 +73,6 @@ sol_storage! {
 // -----------------------------
 #[public]
 impl UserWallet {
-    /// One-time initialization.
-    /// `owner`       – EOA that controls this AA wallet.
-    /// `conf_erc20`  – ConfidentialERC20 contract address.
-    pub fn init(
-        &mut self,
-        owner: Address,
-        conf_erc20: Address,
-    ) -> Result<(), Vec<u8>> {
-        if self.owner.get() != Address::ZERO {
-            return Err("Already initialized".into());
-        }
-
-        self.owner.set(owner);
-        self.confidential_erc20.set(conf_erc20);
-        self.nonce.set(U256::ZERO);
-
-        Ok(())
-    }
 
     // -------------------------
     // ConfidentialERC20 forwarders (allowlisted)
@@ -155,8 +137,8 @@ impl UserWallet {
         new_from_x2: FixedBytes<32>,
         new_to_x1: FixedBytes<32>,
         new_to_x2: FixedBytes<32>,
-        proof_inputs: Vec<u8>,
-        proof: Vec<u8>,
+        proof_inputs: FixedBytes<32>,
+        proof: FixedBytes<32>,
     ) -> Result<(), Vec<u8>> {
         self._only_owner()?;
 
@@ -198,8 +180,8 @@ impl UserWallet {
         to: Address,
         new_from_x1: FixedBytes<32>,
         new_from_x2: FixedBytes<32>,
-        proof_inputs: Vec<u8>,
-        proof: Vec<u8>,
+        proof_inputs: FixedBytes<32>,
+        proof: FixedBytes<32>,
     ) -> Result<(), Vec<u8>> {
         self._only_owner()?;
 
@@ -237,18 +219,14 @@ impl UserWallet {
         Ok(())
     }
 
-    pub fn set_audit_pubkey(&mut self, pk: Vec<u8>) -> Result<(), Vec<u8>> {
+    pub fn set_audit_pubkey(&mut self, pk: FixedBytes<32>) -> Result<(), Vec<u8>> {
         self._only_owner()?;
-        if pk.len() != 32 {
-            return Err("Invalid audit pubkey length".into());
-        }
-        let fb = FixedBytes::<32>::try_from(pk.as_slice()).unwrap();
-        self.audit_pubkey.set(fb);
+        self.audit_pubkey.set(pk);
         Ok(())
     }
 
-    pub fn get_audit_pubkey(&self) -> Vec<u8> {
-        self.audit_pubkey.get().as_slice().to_vec()
+    pub fn get_audit_pubkey(&self) -> FixedBytes<32> {
+        self.audit_pubkey.get()
     }
 
     pub fn get_owner(&self) -> Address {
@@ -273,20 +251,5 @@ impl UserWallet {
             return Err("Not owner".into());
         }
         Ok(())
-    }
-
-    /// Very simple placeholder for signature validation.
-    ///
-    /// In a real wallet, you will:
-    ///  - Parse `signature` as (r, s, v).
-    ///  - Use `ecrecover` precompile or an SDK helper to recover the signer.
-    ///  - Compare recovered address with `owner`.
-    fn _validate_signature(
-        &self,
-        _user_op_hash: FixedBytes<32>,
-        _signature: &Bytes,
-    ) -> bool {
-        // TODO: implement real ECDSA verification using ecrecover.
-        true
     }
 }

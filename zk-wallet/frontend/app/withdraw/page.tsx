@@ -4,12 +4,12 @@ import { useState } from 'react';
 import { Layout } from '../components/Layout';
 import { ProofGenerator } from '../components/ProofGenerator';
 import { useWallet } from '../hooks/useWallet';
-import { getDeploymentWallet } from '../lib/utils/deploymentWallet';
 import { useContracts } from '../hooks/useContracts';
 import { useProofs } from '../hooks/useProofs';
-import { encodeWithdrawPrivate } from '../lib/contracts/userWallet';
 import { encryptValue } from '../lib/utils/crypto';
 import { Address, parseUnits } from 'viem';
+import { apiClient } from '../lib/utils/api';
+import { useEffect } from 'react';
 
 export default function WithdrawPage() {
   const { address, publicKey, isConnected, createWallet, isCreating, isRegistering } = useWallet();
@@ -23,6 +23,16 @@ export default function WithdrawPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [chainId, setChainId] = useState<bigint>(BigInt('23011913')); // Default fallback
+
+  // Fetch chainId from backend config (but keep it in frontend for proof generation)
+  useEffect(() => {
+    apiClient.getConfig().then((config) => {
+      setChainId(BigInt(config.chainId));
+    }).catch(() => {
+      // Keep default if fetch fails
+    });
+  }, []);
 
   const handleWithdraw = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +62,7 @@ export default function WithdrawPage() {
         amount: amountBigInt,
         newBalance,
         publicKey,
-        chainId: BigInt(process.env.NEXT_PUBLIC_CHAIN_ID || '23011913'),
+        chainId,
         contractAddress: userWallet,
       });
 
@@ -62,20 +72,14 @@ export default function WithdrawPage() {
       view.setBigUint64(24, amountBigInt, false); // big-endian
       const proofInputs = `0x${Array.from(amountBytes).map(b => b.toString(16).padStart(2, '0')).join('')}`;
 
-      // Encode transaction
-      const calldata = encodeWithdrawPrivate(
-        tokenAddress as Address,
-        recipient as Address,
+      // Submit transaction via backend API
+      const hash = await apiClient.submitWithdraw({
+        userWalletAddress: userWallet,
+        tokenAddress: tokenAddress as Address,
+        recipient: recipient as Address,
         newBalance,
         proofInputs,
-        proofResult.proof
-      );
-
-      // Send transaction using deployment wallet
-      const { client } = getDeploymentWallet();
-      const hash = await client.sendTransaction({
-        to: userWallet,
-        data: calldata,
+        proof: proofResult.proof,
       });
 
       setSuccess(`Transaction submitted: ${hash}`);

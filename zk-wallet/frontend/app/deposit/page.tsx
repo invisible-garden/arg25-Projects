@@ -1,15 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Layout } from '../components/Layout';
 import { ProofGenerator } from '../components/ProofGenerator';
 import { useWallet } from '../hooks/useWallet';
 import { useContracts } from '../hooks/useContracts';
 import { useProofs } from '../hooks/useProofs';
-import { encodeDepositPrivate } from '../lib/contracts/userWallet';
 import { encryptValue } from '../lib/utils/crypto';
 import { Address, parseUnits } from 'viem';
-import { getDeploymentWallet } from '../lib/utils/deploymentWallet';
+import { apiClient } from '../lib/utils/api';
 
 export default function DepositPage() {
   const { address, publicKey, isConnected, createWallet, isCreating, isRegistering } = useWallet();
@@ -22,6 +21,16 @@ export default function DepositPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [chainId, setChainId] = useState<bigint>(BigInt('23011913')); // Default fallback
+
+  // Fetch chainId from backend config (but keep it in frontend for proof generation)
+  useEffect(() => {
+    apiClient.getConfig().then((config) => {
+      setChainId(BigInt(config.chainId));
+    }).catch(() => {
+      // Keep default if fetch fails
+    });
+  }, []);
 
   const handleDeposit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,23 +60,17 @@ export default function DepositPage() {
         depositAmount: amountBigInt,
         newBalance,
         publicKey,
-        chainId: BigInt(process.env.NEXT_PUBLIC_CHAIN_ID || '23011913'),
+        chainId,
         contractAddress: userWallet,
       });
 
-      // Encode transaction
-      const calldata = encodeDepositPrivate(
-        tokenAddress as Address,
-        amountBigInt,
+      // Submit transaction via backend API
+      const hash = await apiClient.submitDeposit({
+        userWalletAddress: userWallet,
+        tokenAddress: tokenAddress as Address,
+        amount: amountBigInt.toString(),
         newBalance,
-        address as Address
-      );
-
-      // Send transaction using deployment wallet
-      const { client } = getDeploymentWallet();
-      const hash = await client.sendTransaction({
-        to: userWallet,
-        data: calldata,
+        to: address as Address,
       });
 
       setSuccess(`Transaction submitted: ${hash}`);
