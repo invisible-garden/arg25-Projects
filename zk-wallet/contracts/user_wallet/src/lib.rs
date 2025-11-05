@@ -18,20 +18,6 @@ use stylus_sdk::{
 // ERC-4337: UserOperation type
 // -----------------------------
 sol! {
-    struct UserOperation {
-        address sender;
-        uint256 nonce;
-        bytes   initCode;
-        bytes   callData;
-        uint256 callGasLimit;
-        uint256 verificationGasLimit;
-        uint256 preVerificationGas;
-        uint256 maxFeePerGas;
-        uint256 maxPriorityFeePerGas;
-        bytes   paymasterAndData;
-        bytes   signature;
-    }
-
     // Interface to the ConfidentialERC20 contract
     function deposit(
         address token,
@@ -71,9 +57,6 @@ sol_storage! {
         // EOA / key that controls this wallet
         address owner;
 
-        // ERC-4337 EntryPoint contract
-        address entry_point;
-
         // Linked ConfidentialERC20 contract
         address confidential_erc20;
 
@@ -92,12 +75,10 @@ sol_storage! {
 impl UserWallet {
     /// One-time initialization.
     /// `owner`       – EOA that controls this AA wallet.
-    /// `entry_point` – ERC-4337 EntryPoint contract address.
     /// `conf_erc20`  – ConfidentialERC20 contract address.
     pub fn init(
         &mut self,
         owner: Address,
-        entry_point: Address,
         conf_erc20: Address,
     ) -> Result<(), Vec<u8>> {
         if self.owner.get() != Address::ZERO {
@@ -105,48 +86,11 @@ impl UserWallet {
         }
 
         self.owner.set(owner);
-        self.entry_point.set(entry_point);
         self.confidential_erc20.set(conf_erc20);
         self.nonce.set(U256::ZERO);
 
         Ok(())
     }
-
-    // -------------------------
-    // ERC-4337 hook: validateUserOp
-    // -------------------------
-    //
-    // Solidity signature equivalent:
-    //
-    // function validateUserOp(
-    //   UserOperation calldata userOp,
-    //   bytes32 userOpHash,
-    //   uint256 missingAccountFunds
-    // ) external returns (uint256 validationData);
-    //
-    // Here we keep it simple and return 0 on success (no extra validation data).
-    pub fn validate_user_op(
-        &mut self,
-        sender: Address,
-        nonce: U256,
-        _call_data: Vec<u8>,
-        signature: Vec<u8>,
-        user_op_hash: FixedBytes<32>,
-    ) -> Result<U256, Vec<u8>> {
-        self._only_entry_point()?;
-        if sender != self.vm().contract_address() {
-            return Err("Invalid sender".into());
-        }
-        let current_nonce = self.nonce.get();
-        if nonce != current_nonce {
-            return Err("Invalid nonce".into());
-        }
-        if !self._validate_signature(user_op_hash, &signature.clone().into()) {
-            return Err("Invalid signature".into());
-        }
-        self.nonce.set(current_nonce + U256::from(1u64));
-        Ok(U256::ZERO)
-    }    
 
     // -------------------------
     // ConfidentialERC20 forwarders (allowlisted)
@@ -169,7 +113,7 @@ impl UserWallet {
         new_balance_x2: FixedBytes<32>,
         to: Address,
     ) -> Result<(), Vec<u8>> {
-        self._only_entry_point_or_owner()?;
+        self._only_owner()?;
 
         let calldata = depositCall {
             token,
@@ -214,7 +158,7 @@ impl UserWallet {
         proof_inputs: Vec<u8>,
         proof: Vec<u8>,
     ) -> Result<(), Vec<u8>> {
-        self._only_entry_point_or_owner()?;
+        self._only_owner()?;
 
         let calldata = transfer_confidentialCall {
             token,
@@ -257,7 +201,7 @@ impl UserWallet {
         proof_inputs: Vec<u8>,
         proof: Vec<u8>,
     ) -> Result<(), Vec<u8>> {
-        self._only_entry_point_or_owner()?;
+        self._only_owner()?;
 
         let calldata = withdrawCall {
             token,
@@ -287,12 +231,6 @@ impl UserWallet {
         Ok(())
     }
 
-    pub fn set_entry_point(&mut self, new_entry: Address) -> Result<(), Vec<u8>> {
-        self._only_owner()?;
-        self.entry_point.set(new_entry);
-        Ok(())
-    }
-
     pub fn set_confidential_erc20(&mut self, new_conf: Address) -> Result<(), Vec<u8>> {
         self._only_owner()?;
         self.confidential_erc20.set(new_conf);
@@ -317,10 +255,6 @@ impl UserWallet {
         self.owner.get()
     }
 
-    pub fn get_entry_point(&self) -> Address {
-        self.entry_point.get()
-    }
-
     pub fn get_confidential_erc20(&self) -> Address {
         self.confidential_erc20.get()
     }
@@ -337,21 +271,6 @@ impl UserWallet {
     fn _only_owner(&self) -> Result<(), Vec<u8>> {
         if self.vm().msg_sender() != self.owner.get() {
             return Err("Not owner".into());
-        }
-        Ok(())
-    }
-
-    fn _only_entry_point(&self) -> Result<(), Vec<u8>> {
-        if self.vm().msg_sender() != self.entry_point.get() {
-            return Err("Caller is not EntryPoint".into());
-        }
-        Ok(())
-    }
-
-    fn _only_entry_point_or_owner(&self) -> Result<(), Vec<u8>> {
-        let sender = self.vm().msg_sender();
-        if sender != self.entry_point.get() && sender != self.owner.get() {
-            return Err("Caller is not EntryPoint or owner".into());
         }
         Ok(())
     }
