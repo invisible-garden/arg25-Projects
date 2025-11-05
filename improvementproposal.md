@@ -13,9 +13,9 @@ protocolwhisper
 
 ## Project Description
 In Ethereum, blob data is verified using KZG commitments through the `kzg_point_evaluation` precompile, which runs a pairing check to confirm the proof’s validity.  
-The catch is that each call costs around **50k gas**, so doing multiple evaluations adds up quickly.  
+The thing is that each call costs around **50k gas**, so doing multiple evaluations adds up.  
 
-With **multiproofs**, we could verify several points in one go with a single pairing operation — improving performance and reducing costs.  
+With **multiproofs**, we could verify several points in one go with a single pairing operation improving performance and reducing costs.  
 This project aims to make that possible by implementing multi-point KZG proof verification directly within the EVM execution layer.
 
 ## Tech Stack
