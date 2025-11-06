@@ -1,5 +1,5 @@
 import express from 'express';
-import { deployUserWallet, registerUserPublicKey } from '../services/walletService';
+import { deployUserWallet, registerUserPublicKey, registerUserInWallet } from '../services/walletService';
 import { DeployWalletRequest, RegisterPublicKeyRequest } from '../types';
 
 const router = express.Router();
@@ -21,9 +21,18 @@ router.post('/deploy', async (req, res, next) => {
 
     const walletAddress = await deployUserWallet(params);
 
+    // Register user in the deployed wallet (generate key pair and initialize)
+    const registrationResult = await registerUserInWallet({
+      userWalletAddress: walletAddress,
+    });
+
     res.json({
       success: true,
       walletAddress,
+      userPrivateKey: registrationResult.userPrivateKey,
+      userPublicKey: registrationResult.userPublicKey,
+      ownerAddress: registrationResult.ownerAddress,
+      initTxHash: registrationResult.txHash,
     });
   } catch (error: any) {
     next(error);

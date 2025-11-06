@@ -74,6 +74,27 @@ sol_storage! {
 #[public]
 impl UserWallet {
 
+    /// One-time initialization.
+    /// `owner`       – EOA that controls this AA wallet.
+    /// `entry_point` – ERC-4337 EntryPoint contract address.
+    /// `conf_erc20`  – ConfidentialERC20 contract address.
+    // #[constructor]
+    // pub fn init(
+    //     &mut self,
+    //     owner: Address,
+    //     conf_erc20: Address,
+    // ) -> Result<u8, Vec<u8>> {
+    //     if self.owner.get() != Address::ZERO {
+    //         return Err("Already initialized".into());
+    //     }
+
+    //     self.owner.set(owner);
+    //     self.confidential_erc20.set(conf_erc20);
+    //     self.nonce.set(U256::ZERO);
+
+    //     Ok(1u8)
+    // }
+
     // -------------------------
     // ConfidentialERC20 forwarders (allowlisted)
     // -------------------------

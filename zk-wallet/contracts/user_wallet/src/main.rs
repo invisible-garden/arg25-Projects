@@ -6,4 +6,5 @@ pub extern "C" fn main() {}
 
 #[cfg(feature = "export-abi")]
 fn main() {
+    user_wallet::print_from_args();
 }
