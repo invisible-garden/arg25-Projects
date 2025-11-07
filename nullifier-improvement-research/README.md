@@ -69,9 +69,16 @@ Present research points:
 
 ### Week 2 (ends Nov 7)
 **Goals:**  
+
+To learn about the current state of the art in Cryptographic Accumulators, and to produce a small summary of potential implementations and improvements.
  
 **Progress Summary:**  
 
+Learned and described the following:
+- Sparse Merkle Trees (SMT) are the de-facto standard for Nullifier sets in ZK projects. They are simple, but have high Data Availability and Retrieval costs.
+- KZG-based Polynomial Commitments can be used to create Nullifier sets with smaller on-chain storage, but have high computation costs for membership proofs.
+- Pairing-based Cryptographic Accumulators offer efficient membership proofs, but require storing accumulator states for each addition.
+- RSA-based Accumulators provide a balance between storage and computation but are less common in ZK applications. There are potential optimizations to reduce storage requirements and reduced on-chain verification costs.
 
 ### 🗓️ Week 3 (ends Nov 14)
 **Goals:**  
@@ -84,9 +91,11 @@ Present research points:
 _After Week 3, summarize your final state: deliverables, repo links, and outcomes._
 
 - **Main Repository Link:**  
-- **Demo / Deployment Link (if any):**  
-- **Slides / Presentation (if any):**
+https://github.com/jordan-public/cryptographic-accumulators-nullifiers
 
+- **Demo / Deployment Link (if any):**  
+
+- **Slides / Presentation (if any):**
 
 
 ## 🧾 Learnings
