@@ -61,7 +61,7 @@ This week we integrated Privy succesfully and made some improvements to the UX/U
 - [ ] Modify AI System
 
 **Progress Summary:**  
-We have integrated succesfully a MongoDB to store the commitments. We are working on the UX/UI and the AI system.
+We have integrated succesfully a MongoDB to store the commitments. We are working next on the UX/UI and the AI system.
 
 
 
