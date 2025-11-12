@@ -50,6 +50,7 @@ This week we assembled the team and started to define the core requirements for 
 - [X] Create frontend mockups and design system
  
 **Progress Summary:**  
+This week we integrated Privy succesfully and made some improvements to the UX/UI. We also started the Semaphore integr
 
 
 ### Week 3 (ends Nov 14)
