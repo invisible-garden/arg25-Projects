@@ -46,14 +46,18 @@ This week we assembled the team and started to define the core requirements for 
 - [X] Integrate Privy authentication
 - [X] Read Semaphore docs and plan zero-knowledge architecture
 - [X] Basic Semaphore integration
-- [ ] Design smart contracts for anonymous voting system
-- [ ] Create frontend mockups and design system
+- [X] Design smart contracts for anonymous voting system
+- [X] Create frontend mockups and design system
  
 **Progress Summary:**  
 
 
 ### Week 3 (ends Nov 14)
 **Goals:**  
+- [X] Integrating contracts with frontend via relayer
+- [ ] Add a database to store commitments
+- [ ] Improve UX/UI
+- [ ] Modify AI System
 
 **Progress Summary:**  
 
