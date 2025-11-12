@@ -50,17 +50,18 @@ This week we assembled the team and started to define the core requirements for 
 - [X] Create frontend mockups and design system
  
 **Progress Summary:**  
-This week we integrated Privy succesfully and made some improvements to the UX/UI. We also started the Semaphore integr
+This week we integrated Privy succesfully and made some improvements to the UX/UI. We also started the Semaphore integration and created the smart contracts for the anonymous voting system. During this week we are figured out how we will handle the relayer and mappings.
 
 
 ### Week 3 (ends Nov 14)
 **Goals:**  
 - [X] Integrating contracts with frontend via relayer
-- [ ] Add a database to store commitments
+- [X] Add a database to store commitments
 - [ ] Improve UX/UI
 - [ ] Modify AI System
 
 **Progress Summary:**  
+We have integrated succesfully a MongoDB to store the commitments. We are working on the UX/UI and the AI system.
 
 
 
