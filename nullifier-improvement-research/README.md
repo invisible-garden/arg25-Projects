@@ -82,13 +82,20 @@ Learned and described the following:
 
 ### 🗓️ Week 3 (ends Nov 14)
 **Goals:**  
+To understand the mathematical background in more detail. Finally to produce a guide for others
+for learning and implementation of Cryptographic Accumulators for Nullifier sets.
 
 **Progress Summary:**  
-
-
+I have pivoted from implementation to research and documentation, as the time constraints
+make it difficult to implement a full solution. In addition, I am realizing that simple
+Solidity implementations may not be sufficient for real-world usage, as gas costs
+may be prohibitive. Instead, this may serve as a basis for implementation of EVM precompiles
+that would facilitate the implementation. I also provided more accurate explanations in my
+write-up.
 
 ## Final Wrap-Up
-_After Week 3, summarize your final state: deliverables, repo links, and outcomes._
+The write-up can be found at:
+https://github.com/jordan-public/cryptographic-accumulators-nullifiers/blob/main/README.md
 
 - **Main Repository Link:**  
 https://github.com/jordan-public/cryptographic-accumulators-nullifiers
@@ -99,14 +106,15 @@ https://github.com/jordan-public/cryptographic-accumulators-nullifiers
 
 
 ## 🧾 Learnings
-_What did you learn or improve during ARG25?_
-
-
+ARG25 has been an extensive learning experience. I have learned a lot about Cryptographic Accumulators, their implementations, and their potential applications in ZK projects. In addition, the classes and workshops have provided valuable insights into ZK, Cryptography,
+AI, Blockchain Consensus and other technologies and best practices, outside of the topics of my project. Finally, discussing the projects of my peers has been very insightful and inspiring,
+leading to better understanding of several topics.
 
 ## Next Steps
-_If you plan to continue development beyond ARG25, what’s next?_
-
-
+ARG25 has opened a lot of new exploration directions for me. It has expanded my reading list
+and brought to my attention many holes in my knowledge. Even before continuing research, I have
+to dig deeper into Algebraic Geometry, Elliptic Curves, Number Theory and Cryptography. It has
+been a humbling, but also an inspiring experience.
 
 _This template is part of the [ARG25 Projects Repository](https://github.com/invisible-garden/arg25-projects)._  
 _Update this file weekly by committing and pushing to your fork, then raising a PR at the end of each week._
