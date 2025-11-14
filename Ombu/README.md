@@ -57,11 +57,12 @@ This week we integrated Privy succesfully and made some improvements to the UX/U
 **Goals:**  
 - [X] Integrating contracts with frontend via relayer
 - [X] Add a database to store commitments
-- [ ] Improve UX/UI
-- [ ] Modify AI System
+- [X] Improve UX/UI
+- [X] Modify AI System
+- [X] Demo video
 
 **Progress Summary:**  
-We have integrated succesfully a MongoDB to store the commitments. We are working next on the UX/UI and the AI system.
+We have integrated succesfully a MongoDB to store the commitments. We have improved the UX/UI and the AI system. We have also created a demo video.
 
 
 
@@ -70,17 +71,21 @@ _After Week 3, summarize your final state: deliverables, repo links, and outcome
 
 - **Main Repository Link:** [Ombu](https://github.com/SerlioGiron/Invisible_Garden_Ombu)  
 - **Demo / Deployment Link (if any):**  
+[Watch the demo](https://www.loom.com/share/dac57a1281fa4c3ca97ced0c1528411d)
+[Demo withouth comments](https://www.youtube.com/watch?v=m8EyBxnd1W4&feature=youtu.be)
 - **Slides / Presentation (if any):**
-
+N/A
 
 
 ## 🧾 Learnings
 _What did you learn or improve during ARG25?_
+We learned a lot about the privacy tech, AI optimizations and zk architecture and primitives.
 
 
 
 ## Next Steps
 _If you plan to continue development beyond ARG25, what’s next?_
+We aren't sure, but we definitely will look to integrate zk in our future projects.
 
 
 
