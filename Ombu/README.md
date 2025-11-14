@@ -71,8 +71,8 @@ _After Week 3, summarize your final state: deliverables, repo links, and outcome
 
 - **Main Repository Link:** [Ombu](https://github.com/SerlioGiron/Invisible_Garden_Ombu)  
 - **Demo / Deployment Link (if any):**  
-[Watch the demo](https://www.loom.com/share/dac57a1281fa4c3ca97ced0c1528411d)
-[Demo withouth comments](https://www.youtube.com/watch?v=m8EyBxnd1W4&feature=youtu.be)
+   - [Watch the demo](https://www.loom.com/share/dac57a1281fa4c3ca97ced0c1528411d)
+   - [Demo withouth comments](https://www.youtube.com/watch?v=m8EyBxnd1W4&feature=youtu.be)
 - **Slides / Presentation (if any):**
 N/A
 
