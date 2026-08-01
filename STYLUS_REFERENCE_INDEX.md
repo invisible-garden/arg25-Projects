@@ -19,6 +19,13 @@ Six public sessions by lead mentor [Alok Kumar](https://github.com/surfer05). Fu
 
 The full teaching plan is public: [Stylus Training, Session Plan, Schedule and Full Curriculum](https://docs.google.com/document/d/1U8zM81WwI-DEX1l6Imka175Xl2YKiOSjf3jnDtTht8A/edit).
 
+## Technical write-ups
+
+Architecture case studies of the two top prize winners, written as part of the residency's consolidation work:
+
+- [Heirloom Inheritance Protocol](writeups/heirloom-inheritance-protocol.md), client-side encryption with an on-chain lineage.
+- [Confidential EVVM](writeups/confidential-evvm.md), encrypted state with Zama FHEVM and Stylus interfaces.
+
 ## Reusable code from student projects
 
 Six projects qualified under Stylus-focused criteria during the residency. Each entry links the submission record and the code, and says what you can take from it. Descriptions were checked against the repositories on 1 August 2026.
@@ -45,19 +52,19 @@ Dispute resolution for Web3 marketplaces, with commit-reveal private voting by o
 
 Digital inheritance flow. Files are encrypted in the browser with AES-256-GCM, the key derives from the successor's address, IPFS stores only encrypted blobs, and a Solidity contract on Arbitrum Sepolia keeps the registry. A good reference for client-side encryption over on-chain coordination.
 
-[Submission PR #40](https://github.com/invisible-garden/arg25-Projects/pull/40) · [Code](https://github.com/Heirloom-Inheritance-Protocol/heirloom-inheritance-protocol) · [Live demo](https://heirloom-inheritance-protocol.vercel.app/)
+[Submission PR #40](https://github.com/invisible-garden/arg25-Projects/pull/40) · [Code](https://github.com/Heirloom-Inheritance-Protocol/heirloom-inheritance-protocol) · [Live demo](https://heritage-inheritance-protocol.vercel.app) · [Write-up](writeups/heirloom-inheritance-protocol.md)
 
 ### Confidential EVVM (zkEVVM)
 
 Confidential execution experiments with encrypted balances and operations over Zama's FHE tooling, plus research notes on a Stylus and FHE middleware path, with a litepaper.
 
-[Submission PR #57](https://github.com/invisible-garden/arg25-Projects/pull/57) · [Code](https://github.com/sebastianlujan/arg25-Projects/tree/invisible-zkevvm/invisible-zkevvm)
+[Submission PR #57](https://github.com/invisible-garden/arg25-Projects/pull/57) · [Code](https://github.com/sebastianlujan/arg25-Projects/tree/invisible-zkevvm/invisible-zkevvm) · [Write-up](writeups/confidential-evvm.md)
 
 ### ZK Wallet
 
-Confidential wallet on Arbitrum with Noir circuits for deposit, transfer and withdraw, on-chain verification, and a working demo.
+Confidential wallet on Arbitrum with Noir circuits for deposit, transfer and withdraw, and on-chain verification.
 
-[Submission PR #34](https://github.com/invisible-garden/arg25-Projects/pull/34) · [Code](https://github.com/Jonatan-Chaverri/zk-wallet) · [Live demo](https://zk-wallet-kappa.vercel.app)
+[Submission PR #34](https://github.com/invisible-garden/arg25-Projects/pull/34) · [Code](https://github.com/Jonatan-Chaverri/zk-wallet)
 
 ### Also from the cohort
 
