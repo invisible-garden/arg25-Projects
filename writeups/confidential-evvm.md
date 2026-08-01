@@ -2,7 +2,7 @@
 
 Confidential EVVM took the second prize of the Arbitrum Stylus Tooling Residency bounty, Invisible Garden, Buenos Aires, October to November 2025. The project was built by Sebastian Lujan ([sebastianlujan](https://github.com/sebastianlujan)) and Artur Vargas ([ArturVargas](https://github.com/ArturVargas)).
 
-**Links:** [Code](https://github.com/sebastianlujan/arg25-Projects/tree/invisible-zkevvm/invisible-zkevvm) · [EVVMCore on Arbitrum Sepolia](https://sepolia.arbiscan.io/address/0xd2c09694f325B821060560A13d538b5B51befC79) · [Litepaper](https://github.com/sebastianlujan/arg25-Projects/blob/invisible-zkevvm/invisible-zkevvm/stylus-contracts/litepaper/LITEPAPER.pdf) · [Submission PR #57](https://github.com/invisible-garden/arg25-Projects/pull/57)
+**Links:** [Code](https://github.com/sebastianlujan/arg25-Projects/tree/invisible-zkevvm/invisible-zkevvm) · [EVVMCore on Arbitrum Sepolia](https://sepolia.arbiscan.io/address/0xd2c09694f325b821060560a13d538b5b51befc79) · [Litepaper](https://github.com/sebastianlujan/arg25-Projects/blob/invisible-zkevvm/invisible-zkevvm/stylus-contracts/litepaper/LITEPAPER.pdf) · [Submission PR #57](https://github.com/invisible-garden/arg25-Projects/pull/57)
 
 ## What it does
 
@@ -12,7 +12,7 @@ EVVM, the Ethereum Virtual Virtual Machine, is a protocol for running virtual bl
 
 Four Solidity contracts carry the encrypted state, importing `@fhevm/solidity` with the Zama network configuration.
 
-- **EVVMCore**: balances, rewards, and metadata as `euint64`. Deployed to [Arbitrum Sepolia](https://sepolia.arbiscan.io/address/0xd2c09694f325B821060560A13d538b5B51befC79).
+- **EVVMCore**: balances, rewards, and metadata as `euint64`. Deployed to [Arbitrum Sepolia](https://sepolia.arbiscan.io/address/0xd2c09694f325b821060560a13d538b5b51befc79).
 - **TreasuryVault**: deposits and withdrawals over encrypted amounts.
 - **StakingManager**: staking with encrypted inputs, arriving as `externalEuint64` values with their proofs.
 - **VotingFHE**: proposals with encrypted tallies as `euint32`. Votes accumulate with `FHE.add` and `FHE.select`, so no tally is visible while voting runs.
