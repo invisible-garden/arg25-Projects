@@ -5,6 +5,8 @@ This repository hosts all project submissions for the ARG25 edition.
 
 Each participant (or team) documents their project journey here, updating their progress **weekly** through a single, evolving Pull Request (PR).
 
+> 📖 **Building on Arbitrum Stylus?** See the [Stylus Reference Index](STYLUS_REFERENCE_INDEX.md): the residency lectures, slides, curriculum, and the reusable code from the qualified student projects, in one page.
+
 
 ## Program Overview
 
